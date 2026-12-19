@@ -1,0 +1,99 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --bg: #fafaf7;
+  --card: #ffffff;
+  --ink: #111111;
+  --muted: #55555f;
+  --blue: #2f5bff;
+  --magenta: #ff2e88;
+  --yellow: #ffd23f;
+  --grid: rgba(17, 17, 17, 0.035);
+  --line: rgba(17, 17, 17, 0.7);
+  --shadow: rgba(17, 17, 17, 0.75);
+}
+
+.dark {
+  --bg: #0b0b12;
+  --card: #151520;
+  --ink: #f2f2f2;
+  --muted: #a3a3b5;
+  --blue: #5b7fff;
+  --magenta: #ff4f9d;
+  --yellow: #ffdb5c;
+  --grid: rgba(242, 242, 242, 0.035);
+  --line: rgba(242, 242, 242, 0.35);
+  --shadow: rgba(0, 0, 0, 0.6);
+}
+
+html { scroll-behavior: smooth; scroll-padding-top: 5rem; }
+
+body {
+  background-color: var(--bg);
+  color: var(--ink);
+  background-image:
+    linear-gradient(var(--grid) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid) 1px, transparent 1px);
+  background-size: 32px 32px;
+  transition: background-color 0.3s ease, color 0.3s ease;
+  -webkit-font-smoothing: antialiased;
+}
+
+::selection { background: var(--yellow); color: #111; }
+
+@layer components {
+  .card {
+    @apply rounded-xl border-2 border-ink bg-card shadow-hard transition-all duration-200;
+  }
+  .card-hover {
+    @apply hover:-translate-x-0.5 hover:-translate-y-0.5 hover:shadow-hard-lg;
+  }
+  .btn {
+    @apply inline-flex items-center gap-2 rounded-lg border-2 border-ink px-4 py-2 font-mono text-sm font-semibold shadow-hard transition-all duration-150 hover:-translate-x-0.5 hover:-translate-y-0.5 hover:shadow-hard-lg active:translate-x-0.5 active:translate-y-0.5 active:shadow-none;
+  }
+  .chip {
+    @apply inline-flex items-center rounded-md border-2 border-ink px-2.5 py-1 font-mono text-xs font-semibold;
+  }
+  .label {
+    @apply font-mono text-xs font-bold uppercase tracking-[0.2em];
+  }
+}
+
+/* soft tints of the accents (adapt to light/dark automatically) */
+:root, .dark {
+  --blue-tint: color-mix(in srgb, var(--blue) 14%, var(--card));
+  --magenta-tint: color-mix(in srgb, var(--magenta) 14%, var(--card));
+  --yellow-tint: color-mix(in srgb, var(--yellow) 28%, var(--card));
+}
+
+/* text on accent backgrounds is always dark for contrast */
+.on-accent { color: #111; }
+
+/* data packets travelling along diagram edges */
+@keyframes dash { to { stroke-dashoffset: -24; } }
+.flow-line { stroke-dasharray: 6 6; animation: dash 0.8s linear infinite; }
+
+@keyframes blink { 50% { opacity: 0; } }
+.caret { animation: blink 1s step-end infinite; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
+}
+
+/* cmdk */
+[cmdk-item][data-selected="true"] { background: var(--yellow-tint); color: var(--ink); }
+[cmdk-input] { outline: none; }
+
+/* meme ticker */
+@keyframes ticker { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+.ticker { animation: ticker 60s linear infinite; }
+.ticker:hover { animation-play-state: paused; }
+
+/* rotated strips must never cause sideways scroll on phones */
+html, body { overflow-x: clip; }
+
+/* custom cursor: hide native pointer on desktop when enabled */
+.has-custom-cursor, .has-custom-cursor * { cursor: none !important; }
+.has-custom-cursor input, .has-custom-cursor textarea { cursor: text !important; }

@@ -1,0 +1,30 @@
+// All meme copy in one place. Keep them short, nerdy and kind.
+export const memes = {
+  hero: { top: "status:", bottom: "200 OK (mostly)" },
+  about: { top: "me explaining system design to my family", bottom: "“so the load balancer… no, not the washing machine”" },
+  experience: { top: "recruiter: 'any experience?'", bottom: "me: *opens 4 tabs of distributed systems*" },
+  projects: { top: "my code at 3 AM", bottom: "works. don't touch it. ship it." },
+  skills: { top: "skills.length", bottom: "> hours_of_sleep.length" },
+  achievements: { top: "archery taught me one thing:", bottom: "always aim before you git push 🎯" },
+  community: { top: "introverts online be like:", bottom: "*starts an entire community*" },
+  chai: { top: "coffee is a dependency.", bottom: "chai is infrastructure." },
+  archery: { top: "archery vs debugging:", bottom: "both are 90% breathing calmly and 10% hitting the target" },
+  // scrolling meme ticker between sections
+  ticker: [
+    "git commit -m 'final_final_v3_actually_final'",
+    "works on my machine ¯\\_(ツ)_/¯",
+    "99 little bugs in the code… patch one, 127 little bugs in the code",
+    "chai > coffee. this is not up for debate.",
+    "it's not a monolith, it's a 'modular monolith'",
+    "deployed on friday. living dangerously.",
+    "there are 2 hard problems: cache invalidation, naming things, and off-by-one errors",
+    "my startup idea: uber for chai ☕",
+    "stackoverflow down = productivity 0",
+    "tabs vs spaces? i use chai.",
+    "LGTM 👍 (did not read)",
+    "O(n²) but n is small, trust me",
+  ],
+  notFound: "404: this endpoint went for chai ☕",
+  hire: "sudo: permission granted. Ishant has been added to your team 🎉",
+  rmrf: "nice try 💀 — this portfolio is immutable.",
+};
